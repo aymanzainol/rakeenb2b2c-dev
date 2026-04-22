@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mashaer Sector Readiness Dashboard - Dark RTL Design System */
+
+@layer base {
+  :root {
+    /* Dark theme by default for the dashboard */
+    --background: 220 27% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 24% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 24% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 217 91% 70%;
+
+    --secondary: 217 19% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 19% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 27% 8%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 210 40% 98%;
+
+    --sana: 0 72% 45%;       /* Red for سنا */
+    --rakeen: 25 45% 40%;    /* Brown for ركين */
+
+    --border: 217 19% 22%;
+    --input: 217 19% 22%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.875rem;
+
+    /* Gradients */
+    --gradient-card: linear-gradient(135deg, hsl(217 19% 16%) 0%, hsl(220 27% 10%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(160 84% 25%) 0%, hsl(160 84% 35%) 100%);
+    --gradient-danger: linear-gradient(135deg, hsl(0 72% 30%) 0%, hsl(0 72% 40%) 100%);
+    --gradient-warning: linear-gradient(135deg, hsl(38 92% 35%) 0%, hsl(38 92% 45%) 100%);
+    --gradient-info: linear-gradient(135deg, hsl(217 91% 35%) 0%, hsl(217 91% 45%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(220 27% 4% / 0.5);
+    --shadow-glow: 0 0 30px hsl(var(--primary) / 0.25);
+
+    /* Sidebar (unused but kept for shadcn) */
+    --sidebar-background: 220 24% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 217 19% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 19% 22%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at top right, hsl(217 91% 20% / 0.24), transparent 28%),
+      radial-gradient(circle at bottom left, hsl(38 92% 22% / 0.12), transparent 24%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+}
+
+@layer components {
+  .metric-card {
+    @apply rounded-2xl p-5 border border-border text-center;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .dashboard-panel {
+    @apply rounded-[2rem] border border-border/90;
+    background: linear-gradient(180deg, hsl(220 24% 13% / 0.98) 0%, hsl(220 28% 11% / 0.98) 100%);
+    box-shadow: var(--shadow-card);
+  }
+
+  .dashboard-action {
+    @apply inline-flex min-h-[2.7rem] items-center justify-center rounded-2xl px-5 py-2.5 text-lg font-extrabold transition;
+  }
+
+  .dashboard-action-primary {
+    @apply border border-transparent text-primary-foreground;
+    background: hsl(217 59% 33%);
+  }
+
+  .dashboard-action-primary:hover {
+    background: hsl(217 59% 38%);
+  }
+
+  .dashboard-action-warning {
+    @apply border border-transparent;
+    background: hsl(42 74% 32%);
+    color: hsl(43 100% 84%);
+  }
+
+  .dashboard-action-warning:hover {
+    background: hsl(42 74% 36%);
+  }
+
+  .dashboard-tab-trigger {
+    @apply min-h-[3.2rem] rounded-2xl border border-transparent bg-secondary/55 px-5 py-3 text-xl font-extrabold text-foreground/90;
+  }
+
+  .dashboard-tab-trigger[data-state="active"] {
+    background: linear-gradient(180deg, hsl(217 24% 23%) 0%, hsl(220 24% 18%) 100%);
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.03);
+  }
+
+  .dashboard-chart-card {
+    @apply rounded-[1.8rem] border border-border/90 p-6;
+    background: linear-gradient(180deg, hsl(220 24% 14%) 0%, hsl(220 27% 12%) 100%);
+    box-shadow: var(--shadow-card);
+  }
+
+  .dashboard-card-title {
+    @apply text-[2rem] font-extrabold leading-tight text-foreground;
+  }
+
+  .insight-success {
+    @apply rounded-xl p-4 border-r-4 mb-3;
+    background: var(--gradient-success);
+    border-color: hsl(var(--success));
+  }
+
+  .insight-danger {
+    @apply rounded-xl p-4 border-r-4 mb-3;
+    background: var(--gradient-danger);
+    border-color: hsl(var(--destructive));
+  }
+
+  .insight-info {
+    @apply rounded-xl p-4 border-r-4 mb-3;
+    background: var(--gradient-info);
+    border-color: hsl(var(--info));
+  }
+
+  .insight-warning {
+    @apply rounded-xl p-4 border-r-4 mb-3;
+    background: var(--gradient-warning);
+    border-color: hsl(var(--warning));
+  }
+}
